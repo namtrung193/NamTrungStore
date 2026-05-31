@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NamTrungStore - Thế Giới Giày Chính Hãng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-top">MIỄN PHÍ GIAO HÀNG TOÀN QUỐC CHO ĐƠN HÀNG TRÊN 1.500.000đ</div>
+        <div class="container header-main">
+            <a href="#" class="logo" onclick="filterProducts('all')">NamTrung<span>Store</span></a>
+            <nav class="nav-links">
+                <a href="#" class="menu-item active" onclick="filterProducts('all')">Trang Chủ</a>
+                <a href="#" class="menu-item" onclick="filterProducts('nike')">Nike</a>
+                <a href="#" class="menu-item" onclick="filterProducts('adidas')">Adidas</a>
+                <a href="#" class="menu-item" onclick="filterProducts('jordan')">Jordan</a>
+            </nav>
+            <div class="header-icons">
+                <div class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <div class="icon-btn" id="cart-icon" onclick="toggleMiniCart(event)">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+
+                <div class="mini-cart" id="mini-cart">
+                    <h3>Giỏ hàng của bạn</h3>
+                    <div class="cart-items-list" id="mini-cart-list">
+                        <p style="text-align:center; color:#999; padding: 20px 0;" id="empty-cart-msg">Giỏ hàng đang trống.</p>
+                    </div>
+                    <div class="cart-total">
+                        <span>Tổng cộng:</span>
+                        <span id="mini-cart-total" style="color:#d0021b;">0đ</span>
+                    </div>
+                    <a href="#" class="cart-btn">Thanh Toán Ngay</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="home-page">
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1 id="hero-title">JUST DO IT.<br>NIKE AIR MAX <span style="color: var(--primary-color);">2026</span></h1>
+                    <p id="hero-desc">Sẵn sàng bứt phá mọi giới hạn với công nghệ đệm khí tiên tiến nhất.</p>
+                    <a href="#products-section" class="hero-btn">Khám Phá Ngay</a>
+                </div>
+                <div class="hero-img">
+                    <img id="hero-image" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000&auto=format&fit=crop" alt="Hero Shoe">
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="products-section">
+            <h2 class="section-title" id="category-title">Tất Cả Sản Phẩm</h2>
+            <div class="products-grid" id="products-container">
+                </div>
+        </section>
+    </main>
+
+    <main id="product-detail-page" class="container">
+        <div class="detail-wrapper">
+            <div class="detail-left">
+                <img id="detail-img" src="" alt="">
+            </div>
+            <div class="detail-right">
+                <h2 id="detail-title">Tên Sản Phẩm</h2>
+                <div class="detail-price" id="detail-price">0đ</div>
+                <p class="detail-desc">Sản phẩm chính hãng với thiết kế thời thượng, mang lại cảm giác êm ái và phong cách tự tin cho người sử dụng. Phù hợp cho cả đi chơi, đi làm và hoạt động thể thao.</p>
+                
+                <div class="quantity-section">
+                    <span>Số lượng:</span>
+                    <button class="quantity-btn" onclick="updateDetailQty(-1)">-</button>
+                    <span id="quantity-val">1</span>
+                    <button class="quantity-btn" onclick="updateDetailQty(1)">+</button>
+                </div>
+
+                <div class="action-btns">
+                    <button class="buy-now-btn" id="detail-add-btn">Thêm Vào Giỏ Hàng</button>
+                    <button class="back-btn" onclick="showPage('home')">Quay Lại</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NamTrungStore - Sneakers & Lifestyle. Chuyên giày Nike, Adidas, Jordan chính hãng.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
